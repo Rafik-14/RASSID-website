@@ -5,9 +5,9 @@ import appIcon from '../assets/rassid_app_icon.webp';
 import cliffLeft from '../assets/cliff_left.webp';
 import cliffRight from '../assets/cliff_right.webp';
 
-import homeScreen from '../../assets/Mobile_home_mockup.webp';
-import livraisonScreen from '../../assets/Mobile_livraison_mockup.webp';
-import depensesScreen from '../../assets/Mobile_depenses_mockup.webp';
+import todayScreen from '../assets/hero_today_mockup.webp';
+import deliveryScreen from '../assets/hero_delivery_mockup.webp';
+import bilanScreen from '../assets/hero_bilan_mockup.webp';
 
 export default function Hero({ t }) {
   return (
@@ -25,11 +25,12 @@ export default function Hero({ t }) {
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
+        aria-hidden="true"
         className="pointer-events-none absolute left-0 bottom-0 z-10 hidden sm:block w-[330px] md:w-[405px] lg:w-[475px] xl:w-[520px] max-w-[34vw] select-none filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
       >
         <img 
           src={cliffLeft} 
-          alt="Nordic mossy basalt cliff" 
+          alt="" 
           className="w-full h-auto object-contain object-bottom block"
         />
       </motion.div>
@@ -39,11 +40,12 @@ export default function Hero({ t }) {
         initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
+        aria-hidden="true"
         className="pointer-events-none absolute right-0 bottom-0 z-10 hidden sm:block w-[330px] md:w-[405px] lg:w-[475px] xl:w-[520px] max-w-[34vw] select-none filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
       >
         <img 
           src={cliffRight} 
-          alt="Nordic mossy cliff with alpine wildflowers" 
+          alt="" 
           className="w-full h-auto object-contain object-bottom block"
         />
       </motion.div>
@@ -135,30 +137,31 @@ export default function Hero({ t }) {
           {/* LEFT PHONE: Livraison Screen */}
           <div className="relative w-[210px] sm:w-[270px] md:w-[310px] lg:w-[350px] -mr-16 sm:-mr-24 lg:-mr-32 z-10 select-none translate-y-6 sm:translate-y-8 lg:translate-y-10 shrink-0">
             <img 
-              src={livraisonScreen} 
+              src={deliveryScreen} 
               alt="RASSID mobile livraison screen" 
               draggable={false}
-              className="w-full h-auto block select-none"
+              className="w-full h-auto block select-none drop-shadow-[0_10px_22px_rgba(0,0,0,0.10)]"
             />
           </div>
 
-          {/* CENTER PHONE: Main Home Dashboard Screen (Up a little, prominent hero) */}
+          {/* CENTER PHONE: Main Today Dashboard Screen (Up a little, prominent hero) */}
           <div className="relative w-[210px] sm:w-[270px] md:w-[310px] lg:w-[350px] z-20 select-none shrink-0">
             <img 
-              src={homeScreen} 
-              alt="RASSID mobile home dashboard screen" 
+              src={todayScreen} 
+              alt="RASSID mobile today dashboard screen" 
               draggable={false}
-              className="w-full h-auto block select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.16)]"
+              fetchPriority="high"
+              className="w-full h-auto block select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.18)]"
             />
           </div>
 
-          {/* RIGHT PHONE: Dépenses Screen */}
+          {/* RIGHT PHONE: Bilan Screen */}
           <div className="relative w-[210px] sm:w-[270px] md:w-[310px] lg:w-[350px] -ml-16 sm:-ml-24 lg:-ml-32 z-10 select-none translate-y-6 sm:translate-y-8 lg:translate-y-10 shrink-0">
             <img 
-              src={depensesScreen} 
-              alt="RASSID mobile depenses screen" 
+              src={bilanScreen} 
+              alt="RASSID mobile daily bilan report screen" 
               draggable={false}
-              className="w-full h-auto block select-none"
+              className="w-full h-auto block select-none drop-shadow-[0_10px_22px_rgba(0,0,0,0.10)]"
             />
           </div>
 

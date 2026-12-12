@@ -116,16 +116,18 @@ function PillPatternBackground() {
  */
 function InstallGuideModal({ isOpen, onClose, t, isRtl }) {
   useEffect(() => {
+    if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const steps = [
     {
@@ -147,91 +149,99 @@ function InstallGuideModal({ isOpen, onClose, t, isRtl }) {
 
   return (
     <AnimatePresence>
-      <div 
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-        onClick={onClose}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="install-guide-title"
-      >
+      {isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.2 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-lg rounded-3xl bg-white border-2 border-zinc-950 p-6 sm:p-8 shadow-[6px_8px_0_0_#18181b] text-zinc-950"
-          dir={isRtl ? 'rtl' : 'ltr'}
+          key="install-guide-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="install-guide-title"
         >
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-5 end-5 p-1.5 rounded-full text-zinc-500 hover:text-black hover:bg-zinc-100 transition-colors cursor-pointer"
-            aria-label="Fermer"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 15 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg rounded-3xl bg-white border-2 border-zinc-950 p-6 sm:p-8 shadow-[6px_8px_0_0_#18181b] text-zinc-950"
+            dir={isRtl ? 'rtl' : 'ltr'}
           >
-            <X className="size-5" />
-          </button>
-
-          {/* Modal Header */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="size-10 rounded-2xl bg-[#7FE300] border-2 border-zinc-950 flex items-center justify-center text-black shrink-0 shadow-[2px_2px_0_0_#18181b]">
-              <AndroidIcon className="size-5" />
-            </div>
-            <div>
-              <h3 id="install-guide-title" className="font-display text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
-                {t?.guide_title || "Installation facile en 3 étapes"}
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-600 font-medium">
-                {isRtl ? "دليل سريع لتثبيت التطبيق على هواتف أندرويد" : "Guide rapide pour installer l'application sur Android"}
-              </p>
-            </div>
-          </div>
-
-          {/* Steps List */}
-          <div className="space-y-4">
-            {steps.map((s, idx) => {
-              const Icon = s.icon;
-              return (
-                <div key={idx} className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
-                  <div className="size-9 rounded-xl bg-white border border-zinc-300 flex items-center justify-center shrink-0 text-zinc-900 mt-0.5 shadow-sm">
-                    <Icon className="size-4 text-zinc-950" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="font-bold text-sm sm:text-base text-zinc-950">
-                      {s.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-zinc-600 font-medium leading-relaxed">
-                      {s.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Footer Actions */}
-          <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-zinc-200">
-            <FancyButton
+            {/* Close button */}
+            <button
+              type="button"
               onClick={onClose}
-              className="w-full sm:w-auto [--fancy-cutout:#ffffff]"
+              className="absolute top-5 end-5 p-1.5 rounded-full text-zinc-500 hover:text-black hover:bg-zinc-100 transition-colors cursor-pointer"
+              aria-label={isRtl ? "إغلاق" : "Fermer"}
             >
-              {t?.guide_close || "Compris, fermer"}
-            </FancyButton>
+              <X className="size-5" />
+            </button>
 
-            <PrimaryButton
-              href={APK_DOWNLOAD_PATH}
-              download="rassid.apk"
-              onClick={onClose}
-              className="w-full sm:w-auto"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Download className="size-4 stroke-[2.5]" />
-                <span>{t?.cta_apk_btn || "Télécharger l'APK"}</span>
-              </span>
-            </PrimaryButton>
-          </div>
+            {/* Modal Header */}
+            <div className="flex items-center gap-3 mb-6">
+              <div className="size-10 rounded-2xl bg-[#7FE300] border-2 border-zinc-950 flex items-center justify-center text-black shrink-0 shadow-[2px_2px_0_0_#18181b]">
+                <AndroidIcon className="size-5" />
+              </div>
+              <div>
+                <h3 id="install-guide-title" className="font-display text-xl sm:text-2xl font-black text-zinc-950 tracking-tight">
+                  {t?.guide_title || "Installation facile en 3 étapes"}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 font-medium">
+                  {isRtl ? "دليل سريع لتثبيت التطبيق على هواتف أندرويد" : "Guide rapide pour installer l'application sur Android"}
+                </p>
+              </div>
+            </div>
+
+            {/* Steps List */}
+            <div className="space-y-4">
+              {steps.map((s, idx) => {
+                const Icon = s.icon;
+                return (
+                  <div key={idx} className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200">
+                    <div className="size-9 rounded-xl bg-white border border-zinc-300 flex items-center justify-center shrink-0 text-zinc-900 mt-0.5 shadow-sm">
+                      <Icon className="size-4 text-zinc-950" />
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="font-bold text-sm sm:text-base text-zinc-950">
+                        {s.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-zinc-600 font-medium leading-relaxed">
+                        {s.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Footer Actions */}
+            <div className="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4 border-t border-zinc-200">
+              <FancyButton
+                onClick={onClose}
+                className="w-full sm:w-auto [--fancy-cutout:#ffffff]"
+              >
+                {t?.guide_close || "Compris, fermer"}
+              </FancyButton>
+
+              <PrimaryButton
+                href={APK_DOWNLOAD_PATH}
+                download="rassid.apk"
+                onClick={onClose}
+                className="w-full sm:w-auto"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Download className="size-4 stroke-[2.5]" />
+                  <span>{t?.cta_apk_btn || "Télécharger l'APK"}</span>
+                </span>
+              </PrimaryButton>
+            </div>
+          </motion.div>
         </motion.div>
-      </div>
+      )}
     </AnimatePresence>
   );
 }
@@ -293,7 +303,7 @@ export default function ClosingCTA({ t, isRtl }) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Contacter sur WhatsApp"
+              aria-label={isRtl ? "التواصل عبر واتساب" : "Contacter sur WhatsApp"}
               className="group flex flex-col items-center gap-2.5 focus:outline-none"
             >
               <div className="size-20 sm:size-[88px] rounded-full bg-[#7FE300] border-2 border-black flex items-center justify-center text-black transition-all duration-300 group-hover:-translate-y-1.5 group-hover:-translate-x-0.5 group-hover:shadow-[4px_6px_0_0_#000] active:translate-y-0.5 active:translate-x-0.25 active:shadow-none shadow-[2px_3px_0_0_#000]">
