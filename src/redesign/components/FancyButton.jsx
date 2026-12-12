@@ -19,7 +19,7 @@ export default function FancyButton({
 
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} onClick={onClick} className={classes} {...props}>
         {content}
       </a>
     );

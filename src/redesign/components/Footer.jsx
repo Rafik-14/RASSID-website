@@ -68,7 +68,7 @@ export default function Footer({ t }) {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/rassidapp?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==",
+      href: "https://www.instagram.com/rassidapp/",
       icon: InstagramIcon,
       isCustom: true,
     },
